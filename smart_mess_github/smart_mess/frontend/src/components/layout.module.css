@@ -1,0 +1,202 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  border-right: 1px solid rgba(255,255,255,0.18);
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  position: relative;
+  transition: width 0.3s cubic-bezier(0.4,0,0.2,1), min-width 0.3s;
+  z-index: 10;
+  overflow: visible;
+}
+
+.sidebar.collapsed {
+  width: 68px;
+  min-width: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logoMark {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d1b2a;
+  box-shadow: 0 4px 12px rgba(79,172,254,0.4);
+}
+
+.logoText { display: flex; flex-direction: column; }
+.logoName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #0d1b2a;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.logoSub {
+  font-size: 10px;
+  color: #4a6075;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 10px;
+  overflow-y: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: #3a5268;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: var(--transition);
+  white-space: nowrap;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.navItem:hover {
+  background: rgba(255,255,255,0.15);
+  color: #0d1b2a;
+  transform: translateX(2px);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.navItemActive {
+  background: linear-gradient(135deg, rgba(29,111,206,0.18) 0%, rgba(8,145,178,0.12) 100%) !important;
+  color: #1d6fce !important;
+  border-color: rgba(29,111,206,0.35) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 8px rgba(29,111,206,0.1);
+}
+
+.navIcon { min-width: 18px; flex-shrink: 0; }
+.navLabel { overflow: hidden; }
+
+.sidebarFooter {
+  padding: 12px 10px 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.06);
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4facfe 0%, #43e97b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: #0d1b2a;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0d1b2a;
+  font-family: var(--font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoutBtn {
+  width: 100%;
+  justify-content: flex-start !important;
+  font-size: 13px;
+  padding: 9px 12px;
+  color: var(--text-muted) !important;
+}
+.logoutBtn:hover { color: var(--text-primary) !important; }
+
+.collapseBtn {
+  position: absolute;
+  top: 28px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(0,0,0,0.15);
+  color: #1a3347;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 20;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.collapseBtn:hover { background: rgba(255,255,255,0.95); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.content {
+  padding: 32px 36px;
+  min-height: 100%;
+  max-width: 1300px;
+}
